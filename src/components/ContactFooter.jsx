@@ -7,11 +7,10 @@ import {
 } from '../data/farmContent';
 import { useReveal } from '../hooks/useReveal';
 import { FarmPhoto } from './FarmPhoto';
-import { PinIcon, WhatsAppIcon } from './Icons';
+import { ArrowUpIcon, PinIcon, WhatsAppIcon } from './Icons';
 
 export function ContactFooter() {
   const { ref, visible } = useReveal();
-  const [tickerPaused, setTickerPaused] = useState(false);
   const [socialNotice, setSocialNotice] = useState('');
 
   const whatsappUrl = buildWhatsAppUrl(
@@ -123,15 +122,44 @@ export function ContactFooter() {
         </div>
       </section>
 
-      <div>
+      <footer className="site-footer">
+        <div className="container footer-upper">
+          <div className="footer-brand-col">
+            <a href="#beranda" className="footer-logo-link" aria-label="NMK Farm beranda">
+              <img
+                src="/nmk-logo.png"
+                alt="Logo NMK Farm"
+                width={84}
+                height={54}
+                className="logo-mark"
+              />
+            </a>
+            <p className="footer-copy">
+              © NMK Farm – Ternak Sapi | Dikelola oleh Nanang Marvin Kurniawan
+            </p>
+          </div>
+
+          <nav className="footer-nav-col" aria-label="Tautan footer">
+            <ul className="footer-nav-list">
+              {NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} className="footer-nav-link">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
         <div className="ticker-band" aria-label="Sorotan NMK Farm">
           <div className="ticker-viewport">
-            <div className={`ticker-track ${tickerPaused ? 'is-paused' : ''}`}>
+            <div className="ticker-track">
               {[0, 1].map((dupIndex) => (
                 <div
                   key={dupIndex}
                   aria-hidden={dupIndex === 1}
-                  style={{ display: 'flex', gap: '2.5rem' }}
+                  className="ticker-group"
                 >
                   {TICKER_PHRASES.map((phrase) => (
                     <span key={`${dupIndex}-${phrase}`} className="ticker-item">
@@ -145,42 +173,8 @@ export function ContactFooter() {
               ))}
             </div>
           </div>
-
-          <button
-            type="button"
-            className="ticker-control"
-            aria-pressed={tickerPaused}
-            onClick={() => setTickerPaused((prev) => !prev)}
-          >
-            {tickerPaused ? 'Putar' : 'Jeda'}
-          </button>
         </div>
-
-        <footer className="site-footer">
-          <div className="container footer-inner">
-            <div className="footer-brand">
-              <img
-                src="/nmk-logo.png"
-                alt="Logo NMK Farm"
-                width={52}
-                height={33}
-                className="logo-mark"
-              />
-              <p className="footer-copy">
-                © NMK Farm – Ternak Sapi | Dikelola oleh Nanang Marvin Kurniawan
-              </p>
-            </div>
-
-            <nav className="footer-nav" aria-label="Tautan footer">
-              {NAV_LINKS.map((link) => (
-                <a key={link.href} href={link.href} className="footer-link">
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-          </div>
-        </footer>
-      </div>
+      </footer>
     </div>
   );
 }
